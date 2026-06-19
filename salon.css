@@ -1,0 +1,935 @@
+/* ═══════════════════════════════════════════════════
+   NAIL STUDIO — salon.css
+   No JavaScript. All interactivity via CSS only.
+   Technique: checkbox/radio inputs placed as DIRECT
+   siblings of every controlled element.
+════════════════════════════════════════════════════ */
+
+/* ─── TOKENS ─────────────────────────────────────── */
+:root {
+  --ivory:    #FAF7F2;
+  --blush:    #EED9C8;
+  --burgundy: #6B1A2A;
+  --dark-red: #4A0E1A;
+  --gold:     #C9A96E;
+  --charcoal: #2C2C2C;
+  --mist:     #F3EDE6;
+  --white:    #FFFFFF;
+  --shadow:   rgba(107,26,42,.12);
+  --radius:   14px;
+  --trans:    .3s ease;
+  --blue:     #1A5A8B;
+}
+
+/* ─── RESET ──────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; }
+body  {
+  font-family: 'Raleway', sans-serif;
+  background: var(--ivory);
+  color: var(--charcoal);
+  min-height: 100vh;
+}
+
+/* ─── ALL TOGGLE INPUTS HIDDEN ───────────────────── */
+.toggle { display: none; }
+
+/* ══════════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════════ */
+nav {
+  position: sticky; top: 0; z-index: 900;
+  background: rgba(250,247,242,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--blush);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6vw; height: 68px;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem; letter-spacing: .04em;
+  color: var(--burgundy); font-style: italic;
+}
+.logo span { font-style: normal; font-weight: 600; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  text-decoration: none; font-size: .82rem; font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--charcoal); transition: color var(--trans);
+}
+.nav-links a:hover { color: var(--burgundy); }
+.nav-right { display: flex; align-items: center; gap: .8rem; }
+
+/* ─── OPEN-LOGIN LABEL ───────────────────────────── */
+.btn-login {
+  background: transparent; border: 1.5px solid var(--burgundy);
+  color: var(--burgundy); padding: .45rem 1.3rem;
+  border-radius: 30px; font-family: 'Raleway', sans-serif;
+  font-size: .78rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; cursor: pointer;
+  transition: background var(--trans), color var(--trans);
+  user-select: none; display: inline-block;
+}
+.btn-login:hover { background: var(--burgundy); color: #fff; }
+
+/* ─── USER BADGES ────────────────────────────────── */
+.user-badge {
+  display: none; align-items: center; gap: .6rem;
+  background: var(--mist); border-radius: 30px;
+  padding: .35rem .9rem .35rem .45rem;
+  border: 1px solid var(--blush);
+}
+.user-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--burgundy);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: .78rem; font-weight: 700;
+}
+.user-name   { font-size: .82rem; font-weight: 600; }
+.user-role-tag {
+  font-size: .65rem; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+}
+.tag-admin     { background: #FDE8B0; color: #8B6000; }
+.tag-moderator { background: #D4EAF7; color: var(--blue); }
+.tag-client    { background: #E8F5E9; color: #2E7D32; }
+
+/* ── Logout label (inside badge area) ───────────── */
+.btn-logout {
+  font-size: .72rem; font-weight: 600; letter-spacing: .05em;
+  text-transform: uppercase; cursor: pointer; user-select: none;
+  color: var(--burgundy); border: 1px solid var(--blush);
+  padding: .3rem .8rem; border-radius: 20px;
+  background: var(--ivory); transition: background var(--trans);
+  display: none;
+}
+.btn-logout:hover { background: var(--blush); }
+
+/* ══════════════════════════════════════════════════
+   LOGIN MODAL
+══════════════════════════════════════════════════ */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: rgba(44,44,44,.48); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+}
+.modal-box {
+  background: var(--white); border-radius: 22px;
+  width: 94%; max-width: 420px;
+  box-shadow: 0 24px 80px rgba(107,26,42,.22);
+  overflow: hidden; animation: slideUp .35s ease;
+}
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.modal-head {
+  background: linear-gradient(135deg,var(--burgundy),var(--dark-red));
+  padding: 2rem 2rem 1.5rem; text-align: center; position: relative;
+}
+.modal-head .m-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; color: #fff; font-style: italic; margin-bottom: .5rem;
+}
+.modal-head p { font-size: .8rem; color: rgba(255,255,255,.7); }
+.modal-close {
+  position: absolute; top: .9rem; right: .9rem;
+  background: rgba(255,255,255,.2); border: none; color: #fff;
+  width: 30px; height: 30px; border-radius: 50%;
+  font-size: 1rem; cursor: pointer; line-height: 30px;
+  text-align: center; user-select: none; display: block;
+}
+.modal-close:hover { background: rgba(255,255,255,.35); }
+.modal-body   { padding: 2rem; }
+.modal-footer {
+  text-align: center; padding: 0 2rem 1.5rem;
+  font-size: .78rem; opacity: .6;
+}
+.modal-footer a { color: var(--burgundy); text-decoration: none; font-weight: 600; }
+
+
+
+/* REGISTRATION */
+
+.modal-overlay-reg {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: rgba(44,44,44,.48); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+}
+.modal-box-reg {
+  background: var(--white); border-radius: 22px;
+  width: 94%; max-width: 420px;
+  box-shadow: 0 24px 80px rgba(107,26,42,.22);
+  overflow: hidden; animation: slideUp .35s ease;
+}
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.modal-head-reg {
+  background: linear-gradient(135deg,var(--burgundy),var(--dark-red));
+  padding: 2rem 2rem 1.5rem; text-align: center; position: relative;
+}
+.modal-head-reg .m-logo-reg {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; color: #fff; font-style: italic; margin-bottom: .5rem;
+}
+.modal-head-reg p { font-size: .8rem; color: rgba(255,255,255,.7); }
+.modal-close-reg {
+  position: absolute; top: .9rem; right: .9rem;
+  background: rgba(255,255,255,.2); border: none; color: #fff;
+  width: 30px; height: 30px; border-radius: 50%;
+  font-size: 1rem; cursor: pointer; line-height: 30px;
+  text-align: center; user-select: none; display: block;
+}
+.modal-close-reg:hover { background: rgba(255,255,255,.35); }
+.modal-body-reg   { padding: 2rem; }
+.modal-footer-reg {
+  text-align: center; padding: 0 2rem 1.5rem;
+  font-size: .78rem; opacity: .6;
+}
+.modal-footer-reg a { color: var(--burgundy); text-decoration: none; font-weight: 600; }
+
+/* role tabs inside modal */
+.role-tabs { display: flex; gap: .6rem; margin-bottom: 1.4rem; }
+.role-tab-label {
+  flex: 1; padding: .55rem .6rem; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid var(--blush); text-align: center;
+  font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+  background: var(--ivory); color: var(--charcoal);
+  transition: all var(--trans); user-select: none;
+}
+.role-tab-label:hover { border-color: var(--burgundy); color: var(--burgundy); }
+
+
+.role-tabs-reg { display: flex; gap: .6rem; margin-bottom: 1.4rem; }
+.role-tab-reg-label {
+  flex: 1; padding: .55rem .6rem; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid var(--blush); text-align: center;
+  font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+  background: var(--ivory); color: var(--charcoal);
+  transition: all var(--trans); user-select: none;
+}
+.role-tab-reg-label:hover { border-color: var(--burgundy); color: var(--burgundy); }
+
+
+/* ─── FIELD ──────────────────────────────────────── */
+.fg { margin-bottom: 1rem; }
+.fg > span {
+  display: block; font-size: .73rem; font-weight: 600;
+  letter-spacing: .07em; text-transform: uppercase;
+  opacity: .65; margin-bottom: .4rem;
+}
+.fg input, .fg select {
+  width: 100%; padding: .65rem .9rem;
+  border: 1.5px solid var(--blush); border-radius: 10px;
+  font-family: 'Raleway', sans-serif; font-size: .9rem;
+  background: var(--ivory); color: var(--charcoal);
+  outline: none; transition: border-color var(--trans);
+}
+.fg input:focus, .fg select:focus { border-color: var(--burgundy); }
+
+
+
+.fg-reg { margin-bottom: 1rem; }
+.fg-reg > span {
+  display: block; font-size: .73rem; font-weight: 600;
+  letter-spacing: .07em; text-transform: uppercase;
+  opacity: .65; margin-bottom: .4rem;
+}
+.fg-reg input, .fg-reg select {
+  width: 100%; padding: .65rem .9rem;
+  border: 1.5px solid var(--blush); border-radius: 10px;
+  font-family: 'Raleway', sans-serif; font-size: .9rem;
+  background: var(--ivory); color: var(--charcoal);
+  outline: none; transition: border-color var(--trans);
+}
+.fg-reg input:focus, .fg-reg select:focus { border-color: var(--burgundy); }
+
+
+
+
+/* ─── PRIMARY BUTTON ─────────────────────────────── */
+.btn-primary {
+  display: block; width: 100%; padding: .75rem;
+  background: var(--burgundy); color: #fff; border: none;
+  border-radius: 10px; font-family: 'Raleway', sans-serif;
+  font-size: .9rem; font-weight: 600; letter-spacing: .05em;
+  cursor: pointer; text-align: center; text-decoration: none;
+  transition: background var(--trans), transform var(--trans);
+  user-select: none; margin-top: .4rem;
+}
+.btn-primary:hover { background: var(--dark-red); transform: translateY(-1px); }
+
+/* ── login buttons per role (only one visible at a time) ── */
+.login-btn-client, .login-btn-admin, .login-btn-moderator { display: none; }
+
+/* ══════════════════════════════════════════════════
+   DASHBOARD PANELS
+══════════════════════════════════════════════════ */
+.dashboard {
+  display: none;
+  background: linear-gradient(135deg,var(--burgundy),var(--dark-red));
+  color: #fff;
+}
+.dash-inner {
+  max-width: 1100px; margin: 0 auto; padding: 1.8rem 6vw;
+  display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap;
+}
+.dash-greet { flex: 1; min-width: 200px; }
+.dash-greet h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 400; margin-bottom: .2rem;
+}
+.dash-greet p { font-size: .82rem; opacity: .75; }
+.dash-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; flex: 3; }
+.dash-btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+  color: #fff; padding: .5rem 1rem; border-radius: var(--radius);
+  font-family: 'Raleway', sans-serif; font-size: .78rem; font-weight: 600;
+  cursor: pointer; text-decoration: none; user-select: none;
+  transition: background var(--trans), transform var(--trans);
+}
+.dash-btn:hover { background: rgba(255,255,255,.22); transform: translateY(-2px); }
+.notif-wrap { position: relative; }
+.notif-count {
+  position: absolute; top: -.4rem; right: -.4rem;
+  background: var(--gold); color: var(--charcoal);
+  font-size: .58rem; font-weight: 700;
+  width: 16px; height: 16px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+/* Logout label in dashboard */
+.dash-logout {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.8); padding: .5rem 1rem; border-radius: var(--radius);
+  font-family: 'Raleway', sans-serif; font-size: .78rem; font-weight: 600;
+  cursor: pointer; user-select: none;
+  transition: background var(--trans);
+}
+.dash-logout:hover { background: rgba(255,255,255,.18); }
+
+/* ══════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════ */
+.hero {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 88vh; max-width: 1100px; margin: 0 auto;
+  padding: 0 6vw; gap: 3rem; align-items: center;
+}
+.hero-eyebrow {
+  font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 1.2rem;
+}
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem,4vw,3.5rem); line-height: 1.18;
+  color: var(--burgundy); margin-bottom: 1.4rem;
+}
+.hero-h1 em { font-style: italic; color: var(--charcoal); }
+.hero-sub {
+  font-size: .9rem; line-height: 1.7; opacity: .7; max-width: 360px;
+  margin-bottom: 2.2rem;
+}
+.cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-cta {
+  padding: .8rem 2rem; border-radius: 30px;
+  font-family: 'Raleway', sans-serif; font-size: .85rem; font-weight: 600;
+  letter-spacing: .06em; cursor: pointer; border: none;
+  text-decoration: none; display: inline-block;
+  transition: all var(--trans);
+}
+.btn-cta-p { background: var(--burgundy); color: #fff; }
+.btn-cta-p:hover { background: var(--dark-red); transform: translateY(-2px); box-shadow: 0 8px 24px var(--shadow); }
+.btn-cta-g { background: transparent; color: var(--burgundy); border: 1.5px solid var(--burgundy); }
+.btn-cta-g:hover { background: var(--burgundy); color: #fff; }
+.hero-phone {
+  margin-top: 2.5rem; font-size: .8rem; opacity: .6;
+  display: flex; align-items: center; gap: .5rem;
+}
+.hero-img {
+  position: relative; border-radius: 28px; overflow: hidden;
+  height: 580px; box-shadow: 0 24px 60px var(--shadow);
+}
+.hero-img img { width: 100%; height: 100%; object-fit: cover; }
+.hero-badge {
+  position: absolute; bottom: 1.8rem; left: 1.8rem;
+  background: rgba(250,247,242,.9); backdrop-filter: blur(8px);
+  border-radius: 14px; padding: 1rem 1.4rem;
+}
+.hero-badge .stat { font-size: .72rem; opacity: .6; }
+.hero-badge .num  {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; color: var(--burgundy); line-height: 1;
+}
+
+/* ══════════════════════════════════════════════════
+   MODERATOR BOOKINGS TABLE
+   Shown only when moderator is logged in
+══════════════════════════════════════════════════ */
+.mod-section {
+  max-width: 1100px; margin: 2rem auto; padding: 0 6vw;
+  display: none;
+}
+.mod-panel { background: var(--white); border-radius: var(--radius); border: 1px solid var(--blush); overflow: hidden; }
+.mod-head  { background: var(--blue); color: #fff; padding: 1rem 1.5rem; font-weight: 600; font-size: .9rem; }
+.mod-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.mod-table th {
+  background: var(--mist); padding: .7rem 1rem; text-align: left;
+  font-weight: 600; font-size: .72rem; letter-spacing: .06em;
+  text-transform: uppercase; opacity: .7;
+}
+.mod-table td { padding: .8rem 1rem; border-bottom: 1px solid var(--blush); vertical-align: middle; }
+.mod-table tr:last-child td { border-bottom: none; }
+
+/* Status pill */
+.pill {
+  font-size: .65rem; font-weight: 700; padding: 3px 10px;
+  border-radius: 20px; text-transform: uppercase; letter-spacing: .04em;
+  display: inline-block;
+}
+.pill-p { background: #FFF8E1; color: #F57F17; }
+.pill-a { background: #E8F5E9; color: #2E7D32; }
+.pill-r { background: #FFEBEE; color: #C62828; }
+
+/* Action labels */
+.act-btns { display: flex; gap: .4rem; flex-wrap: wrap; }
+.act-label {
+  border: none; border-radius: 8px; padding: .3rem .75rem;
+  font-size: .72rem; font-weight: 700; cursor: pointer;
+  user-select: none; transition: opacity var(--trans);
+}
+.act-label:hover { opacity: .75; }
+.act-a { background: #E8F5E9; color: #2E7D32; }
+.act-w { background: #FFF8E1; color: #F57F17; }
+.act-r { background: #FFEBEE; color: #C62828; }
+
+/* Per-row status display: all pills hidden, one shown via :checked */
+.row-pills .pill { display: none; }
+/* default states set per-row in HTML via a class on .row-pills */
+.default-p .pill-p { display: inline-block; }
+.default-a .pill-a { display: inline-block; }
+.default-r .pill-r { display: inline-block; }
+
+/* ══════════════════════════════════════════════════
+   SERVICES
+══════════════════════════════════════════════════ */
+.section { max-width: 1100px; margin: 0 auto; padding: 5rem 6vw; }
+.sec-label {
+  font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: .8rem;
+}
+.sec-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem,3vw,2.6rem); color: var(--burgundy); margin-bottom: 3rem;
+}
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 1.5rem;
+}
+.service-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 1.8rem; border: 1px solid var(--blush);
+  transition: box-shadow var(--trans), transform var(--trans);
+  position: relative; overflow: hidden;
+}
+.service-card:hover { box-shadow: 0 12px 36px var(--shadow); transform: translateY(-4px); }
+.svc-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+.svc-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; margin-bottom: .4rem;
+}
+.svc-desc { font-size: .8rem; opacity: .6; line-height: 1.6; margin-bottom: 1rem; }
+.svc-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; color: var(--burgundy); font-weight: 700;
+}
+.svc-price span { font-family: 'Raleway',sans-serif; font-size: .85rem; font-weight: 400; opacity: .6; }
+
+/* Admin edit button on cards — hidden until admin logged in */
+.edit-btn {
+  display: none; position: absolute; top: .8rem; right: .8rem;
+  background: var(--gold); border-radius: 8px;
+  padding: .3rem .7rem; font-size: .7rem; font-weight: 700;
+  color: #fff; text-decoration: none; cursor: pointer;
+}
+.edit-btn:hover { background: #b8913d; }
+
+/* ══════════════════════════════════════════════════
+   ADMIN EDIT MODALS (:target)
+══════════════════════════════════════════════════ */
+.edit-overlay {
+  display: none; position: fixed; inset: 0; z-index: 1100;
+  background: rgba(44,44,44,.5); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+}
+.edit-overlay:target { display: flex; }
+.edit-box {
+  background: var(--white); border-radius: 20px; padding: 2rem;
+  width: 94%; max-width: 440px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.2);
+  animation: slideUp .3s ease;
+}
+.edit-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; color: var(--burgundy); margin-bottom: 1.2rem;
+}
+.btn-save {
+  background: var(--burgundy); color: #fff; border: none;
+  padding: .65rem 1.8rem; border-radius: 10px;
+  font-family: 'Raleway', sans-serif; font-size: .85rem; font-weight: 600;
+  text-decoration: none; display: inline-block; cursor: pointer; margin-top: .8rem;
+  transition: background var(--trans);
+}
+.btn-save:hover { background: var(--dark-red); }
+.btn-cancel {
+  background: var(--mist); color: var(--charcoal); border: none;
+  padding: .65rem 1.4rem; border-radius: 10px;
+  font-family: 'Raleway', sans-serif; font-size: .85rem; font-weight: 600;
+  text-decoration: none; display: inline-block; cursor: pointer;
+  margin-top: .8rem; margin-left: .6rem;
+}
+
+
+/*УСЛУГИ*/
+
+  .slide-services {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    aspect-ratio: 1046 / 589;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(255, 255, 255, 0.12);
+    display: flex;
+    margin: 0 auto;
+    padding:5vw; 
+  }
+ 
+  /* левая колонка */
+  .services-left {
+    width: 46%;
+    display: flex;
+    flex-direction: column;
+  }
+ 
+  .eyebrow {
+    color: #8a6d3b;
+    font-weight: 700;
+    font-size: clamp(8px, 1.15vw, 13px);
+    margin-bottom: 1.2%;
+    margin-left: 4px;
+  }
+ 
+  .services-title {
+    color: #5e4427;
+    font-weight: 800;
+    font-size: clamp(34px, 5.2vw, 58px);
+    line-height: 1;
+    letter-spacing: .5px;
+    margin-bottom: 5%;
+    margin-left: 2px;
+  }
+ 
+  .service-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3.4%;
+    flex: 1;
+  }
+ 
+  .service-card {
+    background: #c8b5ac;
+    border-radius: 22px;
+    padding: 3.2% 6%;
+    display: flex;
+    align-items: center;
+    gap: 4%;
+    flex: 1;
+  }
+ 
+  .service-star {
+    color: #6b4e2e;
+    font-size: clamp(13px, 1.7vw, 19px);
+    flex-shrink: 0;
+  }
+ 
+  .service-name {
+    color: #5b3f23;
+    font-weight: 700;
+    font-size: clamp(15px, 2.15vw, 24px);
+    line-height: 1.25;
+  }
+ 
+  .service-price {
+    color: #4a3520;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(13px, 1.95vw, 22px);
+    line-height: 1.25;
+  }
+ 
+  /* правая колонка — коллаж */
+  .services-right {
+    position: relative;
+    width: 54%;
+  }
+ 
+  .photo {
+    position: absolute;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.10);
+  }
+  /* красный маникюр */
+  .photo--red {
+    top: 4%; left: 10%;
+    width: 46%; height: 56%;
+    background-image: url(img/mani.jpg);
+    background-size: cover;
+  }
+  /* белый маникюр */
+  .photo--white {
+    top: 6%; right: 2%;
+    width: 44%; height: 48%;
+    background-image: url(img/pedikir.jfif);
+    background-size: cover;
+  }
+  /* депиляция */
+  .photo--legs {
+    bottom: 3%; left: 14%;
+    width: 44%; height: 39%;
+    background-image: url(img/depelyaci.jpg);
+    background-size: cover;
+  }
+  /* укладка */
+  .photo--hair {  
+    bottom: 2%; right: 2%;
+    width: 42%; height: 50%;
+    background-image: url(img/ukladka.jpg);
+    background-size: cover;
+  }
+
+/* ══════════════════════════════════════════════════
+   REVIEWS
+══════════════════════════════════════════════════ */
+.slide-reviews {
+    width: 100%;
+    max-width: 1100px;
+    aspect-ratio: 699 / 387;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    padding:5vw; 
+
+  }
+ 
+  .reviews-title {
+    text-align: center;
+    color: #141414;
+    font-weight: 800;
+    font-size: clamp(24px, 4.5vw, 38px);
+    letter-spacing: 1px;
+  }
+ 
+  .reviews-rule {
+    width: 22%;
+    height: 1.5px;
+    background: #6b6b6b;
+    margin: 2.5% auto 6%;
+  }
+ 
+  .review-cards {
+    display: flex;
+    gap: 3.5%;
+    flex: 1;
+  }
+ 
+  .review-card {
+    flex: 1;
+    background: #f6f1ea;
+    border: 1.5px solid #ecd6a8;
+    border-radius: 12px;
+    padding: 7% 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,.05);
+  }
+  .review-card--accent { border-color: #d8a94e; }
+ 
+  .avatar { width: clamp(28px, 6vw, 44px); height: auto; color: #111; margin-bottom: 12%; }
+ 
+  .review-name {
+    color: #141414;
+    font-weight: 700;
+    font-size: clamp(10px, 1.8vw, 14px);
+    margin-bottom: 1%;
+  }
+ 
+  .review-service {
+    color: #8d8d8d;
+    font-size: clamp(8px, 1.4vw, 11px);
+    margin-bottom: 5%;
+  }
+ 
+  .stars {
+    font-size: clamp(11px, 2vw, 20px);
+    letter-spacing: 1px;
+    margin-bottom: 8%;
+  }
+  .star-full { color: #f5b82e; }
+  .star-empty { color: #d3d0cb; }
+ 
+  .review-text {
+    color: #9a9a9a;
+    font-size: clamp(8px, 1.35vw, 16px);
+    line-height: 1.5;
+    text-align: center;
+  }
+ 
+  @media (max-width: 560px) {
+    .review-cards { flex-direction: column; }
+  }
+/* ══════════════════════════════════════════════════
+   BOOKING
+══════════════════════════════════════════════════ */
+.booking-section { background: var(--mist); }
+.booking-inner {
+  max-width: 1100px; margin: 0 auto; padding: 5rem 6vw;
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start;
+}
+.bk-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: var(--burgundy); margin-bottom: 1rem;
+}
+.info-row { display: flex; align-items: flex-start; gap: .8rem; margin-bottom: 1.1rem; }
+.info-icon  { font-size: 1.1rem; margin-top: .1rem; }
+.info-lbl   { font-size: .72rem; opacity: .6; text-transform: uppercase; letter-spacing: .06em; }
+.info-val   { font-size: .88rem; font-weight: 500; margin-top: .15rem; }
+.map-ph {
+  width: 100%; height: 180px; border-radius: 12px;
+  background: var(--blush); margin-top: .8rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .78rem; text-align: center; padding: 1rem; opacity: .7;
+}
+.bk-box {
+  background: var(--white); border-radius: 20px; padding: 2.2rem;
+  box-shadow: 0 8px 32px var(--shadow); border: 1px solid var(--blush);
+}
+.bk-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: var(--burgundy); margin-bottom: 1.5rem;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: .9rem; }
+.ff { margin-bottom: .9rem; }
+.ff label {
+  display: block; font-size: .72rem; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin-bottom: .4rem;
+}
+.ff input, .ff select, .ff textarea {
+  width: 100%; padding: .65rem .9rem;
+  border: 1.5px solid var(--blush); border-radius: 10px;
+  font-family: 'Raleway', sans-serif; font-size: .88rem;
+  background: var(--ivory); color: var(--charcoal);
+  outline: none; transition: border-color var(--trans); resize: vertical;
+}
+.ff input:focus, .ff select:focus, .ff textarea:focus { border-color: var(--burgundy); }
+.legal { font-size: .72rem; opacity: .55; margin-bottom: 1rem; }
+.legal a { color: var(--burgundy); }
+
+/* ══════════════════════════════════════════════════
+   REVIEW FORM  (clients only)
+══════════════════════════════════════════════════ */
+.rev-form-section { padding: 5rem 0; display: none; }
+.rev-form-inner { max-width: 700px; margin: 0 auto; padding: 0 6vw; }
+/* CSS-only stars: row-reverse + hover/checked trick */
+.star-row {
+  display: flex; flex-direction: row-reverse;
+  gap: .3rem; margin: .6rem 0 1rem;
+}
+.star-radio { display: none; }
+.star-lbl {
+  font-size: 1.8rem; color: var(--blush); cursor: pointer;
+  transition: color .15s;
+}
+.star-lbl:hover,
+.star-lbl:hover ~ .star-lbl,
+.star-radio:checked ~ .star-lbl { color: var(--gold); }
+
+/* ══════════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════════ */
+footer {
+  background: var(--charcoal); color: #fff;
+  padding: 3rem 6vw; text-align: center;
+}
+.foot-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-style: italic; color: var(--gold); margin-bottom: .6rem;
+}
+footer p { font-size: .78rem; opacity: .5; }
+.foot-links { margin-top: .4rem; }
+.foot-link  { color: var(--gold); font-size: .75rem; }
+.divider { max-width: 1100px; margin: 0 auto; border: none; border-top: 1px solid var(--blush); }
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 3rem; }
+  .hero-img { height: 300px; }
+  .booking-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .dash-inner { flex-direction: column; gap: 1rem; }
+  .mod-table  { font-size: .72rem; }
+}
+
+/* ══════════════════════════════════════════════════
+
+   THE CORE CSS-ONLY LOGIC
+   All inputs are direct siblings of what they control.
+   Structure in HTML:
+
+   <input #open-modal>        ← login modal toggle
+   <input #role-admin>        ← role radios
+   <input #role-moderator>
+   <input #role-client>
+   <input #pick-admin>        ← role picker inside modal
+   <input #pick-moderator>
+   <input #pick-client>
+   <input row status radios>
+   <input star radios>
+
+   nav
+   dashboard-admin
+   dashboard-moderator
+   dashboard-client
+   modal-overlay
+   mod-section
+   (rest of page)
+
+══════════════════════════════════════════════════ */
+
+/* ── MODAL: open when #open-modal checked ────────── */
+#open-modal:checked ~ .modal-overlay { display: flex; }
+
+#open-modal-reg:checked ~ .modal-overlay-reg { display: flex; }
+
+#open-modal-reg:checked ~ .modal-overlay { display: none; }
+
+
+/* ── MODAL: close when any role radio activates ──── */
+#role-admin:checked    ~ .modal-overlay,
+#role-moderator:checked ~ .modal-overlay,
+#role-client:checked   ~ .modal-overlay { display: none; }
+
+#role-client:checked   ~ .modal-overlay-reg { display: none; }
+
+/* ── NAV: hide login btn, show badge & logout ────── */
+#role-admin:checked    ~ nav .btn-login,
+#role-moderator:checked ~ nav .btn-login,
+#role-client:checked   ~ nav .btn-login { display: none; }
+
+#role-admin:checked    ~ nav .badge-admin     { display: flex; }
+#role-moderator:checked ~ nav .badge-moderator { display: flex; }
+#role-client:checked   ~ nav .badge-client    { display: flex; }
+
+#role-admin:checked    ~ nav .logout-admin,
+#role-moderator:checked ~ nav .logout-moderator,
+#role-client:checked   ~ nav .logout-client { display: inline-block; }
+
+/* ── DASHBOARDS ──────────────────────────────────── */
+#role-admin:checked    ~ .dash-admin     { display: block; }
+#role-moderator:checked ~ .dash-moderator { display: block; }
+#role-client:checked   ~ .dash-client    { display: block; }
+
+/* ── MOD TABLE section ───────────────────────────── */
+#role-moderator:checked ~ .mod-section { display: block; }
+
+/* ── ADMIN: show edit buttons on cards ───────────── */
+#role-admin:checked ~ .page-content .edit-btn { display: block; }
+
+/* ── CLIENT: show review form ────────────────────── */
+#role-client:checked ~ .page-content .rev-form-section { display: block; }
+
+/* ── MODERATOR: show pending reviews + badges ────── */
+#role-moderator:checked ~ .page-content .review-pending { display: block; }
+#role-moderator:checked ~ .page-content .rev-badge      { display: inline-block; }
+
+/* ── ROLE PICKER IN MODAL: highlight active tab ──── */
+#pick-admin:checked    ~ .modal-overlay .tab-admin     { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+#pick-moderator:checked ~ .modal-overlay .tab-moderator { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+#pick-client:checked   ~ .modal-overlay .tab-client    { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+
+#pick-client:checked   ~ .modal-overlay-reg .tab-client    { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+
+/* ── LOGIN BUTTON: show only matching role's button ─ */
+#pick-client:checked    ~ .modal-overlay .login-btn-client    { display: block; }
+#pick-admin:checked     ~ .modal-overlay .login-btn-admin     { display: block; }
+#pick-moderator:checked ~ .modal-overlay .login-btn-moderator { display: block; }
+
+#pick-client:checked    ~ .modal-overlay-reg .login-btn-client    { display: block; }
+
+/* ── LOGOUT: clicking role label again unchecks it
+      (radio can't uncheck, so we use a dedicated
+      "none" radio #role-none that resets everything) ── */
+#role-none:checked ~ nav .btn-login       { display: inline-block; }
+#role-none:checked ~ nav .badge-admin,
+#role-none:checked ~ nav .badge-moderator,
+#role-none:checked ~ nav .badge-client    { display: none; }
+#role-none:checked ~ nav .logout-admin,
+#role-none:checked ~ nav .logout-moderator,
+#role-none:checked ~ nav .logout-client   { display: none; }
+#role-none:checked ~ .dash-admin,
+#role-none:checked ~ .dash-moderator,
+#role-none:checked ~ .dash-client         { display: none; }
+#role-none:checked ~ .mod-section         { display: none; }
+#role-none:checked ~ .page-content .edit-btn         { display: none; }
+#role-none:checked ~ .page-content .rev-form-section { display: none; }
+#role-none:checked ~ .page-content .review-pending   { display: none; }
+#role-none:checked ~ .page-content .rev-badge        { display: none; }
+
+/* ── ROW STATUS TOGGLES (per booking row) ────────── */
+/* Row 1 — default pending */
+#s1a:checked ~ .mod-section .row1 .row-pills .pill-p { display: none; }
+#s1a:checked ~ .mod-section .row1 .row-pills .pill-a { display: inline-block; }
+#s1a:checked ~ .mod-section .row1 .row-pills .pill-r { display: none; }
+#s1w:checked ~ .mod-section .row1 .row-pills .pill-p { display: inline-block; }
+#s1w:checked ~ .mod-section .row1 .row-pills .pill-a { display: none; }
+#s1w:checked ~ .mod-section .row1 .row-pills .pill-r { display: none; }
+#s1r:checked ~ .mod-section .row1 .row-pills .pill-p { display: none; }
+#s1r:checked ~ .mod-section .row1 .row-pills .pill-a { display: none; }
+#s1r:checked ~ .mod-section .row1 .row-pills .pill-r { display: inline-block; }
+
+/* Row 2 — default pending */
+#s2a:checked ~ .mod-section .row2 .row-pills .pill-p { display: none; }
+#s2a:checked ~ .mod-section .row2 .row-pills .pill-a { display: inline-block; }
+#s2a:checked ~ .mod-section .row2 .row-pills .pill-r { display: none; }
+#s2w:checked ~ .mod-section .row2 .row-pills .pill-p { display: inline-block; }
+#s2w:checked ~ .mod-section .row2 .row-pills .pill-a { display: none; }
+#s2w:checked ~ .mod-section .row2 .row-pills .pill-r { display: none; }
+#s2r:checked ~ .mod-section .row2 .row-pills .pill-p { display: none; }
+#s2r:checked ~ .mod-section .row2 .row-pills .pill-a { display: none; }
+#s2r:checked ~ .mod-section .row2 .row-pills .pill-r { display: inline-block; }
+
+/* Row 3 — default approved */
+#s3p:checked ~ .mod-section .row3 .row-pills .pill-p { display: inline-block; }
+#s3p:checked ~ .mod-section .row3 .row-pills .pill-a { display: none; }
+#s3p:checked ~ .mod-section .row3 .row-pills .pill-r { display: none; }
+#s3r:checked ~ .mod-section .row3 .row-pills .pill-p { display: none; }
+#s3r:checked ~ .mod-section .row3 .row-pills .pill-a { display: none; }
+#s3r:checked ~ .mod-section .row3 .row-pills .pill-r { display: inline-block; }
+
+/* Row 4 — default pending */
+#s4a:checked ~ .mod-section .row4 .row-pills .pill-p { display: none; }
+#s4a:checked ~ .mod-section .row4 .row-pills .pill-a { display: inline-block; }
+#s4a:checked ~ .mod-section .row4 .row-pills .pill-r { display: none; }
+#s4w:checked ~ .mod-section .row4 .row-pills .pill-p { display: inline-block; }
+#s4w:checked ~ .mod-section .row4 .row-pills .pill-a { display: none; }
+#s4w:checked ~ .mod-section .row4 .row-pills .pill-r { display: none; }
+#s4r:checked ~ .mod-section .row4 .row-pills .pill-p { display: none; }
+#s4r:checked ~ .mod-section .row4 .row-pills .pill-a { display: none; }
+#s4r:checked ~ .mod-section .row4 .row-pills .pill-r { display: inline-block; }

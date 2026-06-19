@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nail Studio — Студия красоты</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="salon.css">
+</head>
+<body>
+
+
+
+<!-- Login modal toggle -->
+<input type="checkbox" id="open-modal" class="toggle">
+
+<input type="checkbox" id="open-modal-reg" class="toggle">
+
+<!-- Role system: one "none" radio + three role radios -->
+<input type="radio" name="role" id="role-none"       class="toggle" checked>
+<input type="radio" name="role" id="role-admin"      class="toggle">
+<input type="radio" name="role" id="role-moderator"  class="toggle">
+<input type="radio" name="role" id="role-client"     class="toggle">
+
+<!-- Role picker inside modal -->
+<input type="radio" name="pick" id="pick-client"     class="toggle" checked>
+<input type="radio" name="pick" id="pick-admin"      class="toggle">
+<input type="radio" name="pick" id="pick-moderator"  class="toggle">
+
+<!-- Booking row statuses -->
+<input type="radio" name="s1" id="s1w" class="toggle" checked><!-- row1 default: pending -->
+<input type="radio" name="s1" id="s1a" class="toggle">
+<input type="radio" name="s1" id="s1r" class="toggle">
+
+<input type="radio" name="s2" id="s2w" class="toggle" checked><!-- row2 default: pending -->
+<input type="radio" name="s2" id="s2a" class="toggle">
+<input type="radio" name="s2" id="s2r" class="toggle">
+
+<input type="radio" name="s3" id="s3a" class="toggle" checked><!-- row3 default: approved -->
+<input type="radio" name="s3" id="s3p" class="toggle">
+<input type="radio" name="s3" id="s3r" class="toggle">
+
+<input type="radio" name="s4" id="s4w" class="toggle" checked><!-- row4 default: pending -->
+<input type="radio" name="s4" id="s4a" class="toggle">
+<input type="radio" name="s4" id="s4r" class="toggle">
+
+<!-- Star rating -->
+<input type="radio" name="stars" id="st5" class="star-radio" checked>
+<input type="radio" name="stars" id="st4" class="star-radio">
+<input type="radio" name="stars" id="st3" class="star-radio">
+<input type="radio" name="stars" id="st2" class="star-radio">
+<input type="radio" name="stars" id="st1" class="star-radio">
+
+
+<!-- 
+     NAV  (direct sibling of inputs above)
+-->
+<nav>
+  <div class="logo"><span>Nail</span> Studio ✦</div>
+
+  <ul class="nav-links">
+    <li><a href="#slide-services1">Услуги</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#booking">Запись</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <!-- Open modal -->
+    <label for="open-modal" class="btn-login">Войти</label>
+
+    <!-- Admin badge -->
+    <div class="user-badge badge-admin">
+      <div class="user-avatar">ЕА</div>
+      <span class="user-name">Елена</span>
+      <span class="user-role-tag tag-admin">Администратор</span>
+    </div>
+    <!-- Moderator badge -->
+    <div class="user-badge badge-moderator">
+      <div class="user-avatar">ВМ</div>
+      <span class="user-name">Виктор</span>
+      <span class="user-role-tag tag-moderator">Модератор</span>
+    </div>
+    <!-- Client badge -->
+    <div class="user-badge badge-client">
+      <div class="user-avatar">АК</div>
+      <span class="user-name">Анна</span>
+      <span class="user-role-tag tag-client">Клиент</span>
+    </div>
+
+    <!-- Logout buttons — set role to "none" -->
+    <label for="role-none" class="btn-logout logout-admin">Выйти</label>
+    <label for="role-none" class="btn-logout logout-moderator">Dыйти</label>
+    <label for="role-none" class="btn-logout logout-client">Выйти</label>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════
+     DASHBOARDS  (direct siblings of inputs)
+════════════════════════════════════════════════ -->
+
+<!-- Admin dashboard -->
+<div class="dashboard dash-admin">
+  <div class="dash-inner">
+    <div class="dash-greet">
+      <h2>Панель администратора</h2>
+      <p>Управляйте контентом, ценами и фотографиями</p>
+    </div>
+  </div>
+</div>
+
+<!-- Moderator dashboard -->
+<div class="dashboard dash-moderator">
+  <div class="dash-inner">
+    <div class="dash-greet">
+      <h2>Панель модератора</h2>
+      <p>Проверяйте входящие заявки</p>
+    </div>
+  </div>
+</div>
+
+<!-- Client dashboard -->
+<div class="dashboard dash-client">
+  <div class="dash-inner">
+    <div class="dash-greet">
+      <h2>Личный кабинет</h2>
+      <p>Управляйте записями и оставляйте отзывы</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     LOGIN MODAL  (direct sibling of inputs)
+════════════════════════════════════════════════ -->
+<div class="modal-overlay">
+  <div class="modal-box">
+
+    <div class="modal-head">
+      <label for="open-modal" class="modal-close">✕</label>
+      <div class="m-logo">Nail Studio ✦</div>
+      <p>Войдите в личный кабинет</p>
+    </div>
+
+    <div class="modal-body">
+      <!-- Role tabs -->
+      <div class="role-tabs">
+        <label for="pick-client"    class="role-tab-label tab-client">👤 Клиент</label>
+        <label for="pick-admin"     class="role-tab-label tab-admin">🛠 Админ</label>
+        <label for="pick-moderator" class="role-tab-label tab-moderator">🗂 Модератор</label>
+      </div>
+
+      <div class="fg">
+        <span>Email</span>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="fg">
+        <span>Пароль</span>
+        <input type="password" placeholder="••••••••">
+      </div>
+
+      <!-- One login button per role — CSS shows only the active one -->
+      <label for="role-client"    class="btn-primary login-btn-client">Войти в кабинет</label>
+      <label for="role-admin"     class="btn-primary login-btn-admin">Войти в кабинет</label>
+      <label for="role-moderator" class="btn-primary login-btn-moderator">Войти в кабинет</label>
+    </div>
+
+    <div class="modal-footer">
+      <a href="#">Забыли пароль?</a> &nbsp;·&nbsp; <label for="open-modal-reg" class="btn-login reg-btn">Регистрация</label>
+    </div>
+  </div>
+</div>
+
+
+<!-- REGISTRATION -->
+
+<div class="modal-overlay-reg">
+  <div class="modal-box-reg">
+
+    <div class="modal-head-reg">
+      <label for="open-modal-reg" class="modal-close-reg">✕</label>
+      <div class="m-logo-reg">Nail Studio ✦</div>
+      <p>Зарегистрируйте личный кабинет</p>
+    </div>
+
+    <div class="modal-body-reg">
+      <!-- Role tabs -->
+      <div class="role-tabs-reg">
+        <label for="pick-client"    class="role-tab-label tab-client">👤 Клиент</label>
+      </div>
+
+      <div class="fg-reg">
+        <span>Email</span>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="fg-reg">
+        <span>Пароль</span>
+        <input type="password" placeholder="••••••••">
+      </div>
+
+      <!-- One login button per role — CSS shows only the active one -->
+      <label for="role-client"    class="btn-primary login-btn-client">Войти в кабинет</label>
+    </div>
+
+    <div class="modal-footer-reg">
+      <label for="open-modal-reg" class="btn-login reg-btn">Уже есть аккаунт?</label>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     MODERATOR TABLE  (direct sibling of inputs)
+════════════════════════════════════════════════ -->
+<div class="mod-section" id="mod-table">
+  <div class="mod-panel">
+    <div class="mod-head">🗂 Заявки на запись — ожидают проверки</div>
+    <table class="mod-table">
+      <thead>
+        <tr>
+          <th>Клиент</th><th>Услуга</th><th>Дата</th>
+          <th>Телефон</th><th>Статус</th><th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- ROW 1 — default: pending -->
+        <tr class="row1">
+          <td><strong>Ирина М.</strong></td>
+          <td>Маникюр</td><td>20.06.2025</td><td>+7 999 111-22-33</td>
+          <td>
+            <span class="row-pills default-p">
+              <span class="pill pill-p">Ожидает</span>
+              <span class="pill pill-a">Принято</span>
+              <span class="pill pill-r">Отказано</span>
+            </span>
+          </td>
+          <td>
+            <div class="act-btns">
+              <label for="s1a" class="act-label act-a">✓ Принять</label>
+              <label for="s1w" class="act-label act-w">⏳ Ожидание</label>
+              <label for="s1r" class="act-label act-r">✕ Отказ</label>
+            </div>
+          </td>
+        </tr>
+
+        <!-- ROW 2 — default: pending -->
+        <tr class="row2">
+          <td><strong>Полина Д.</strong></td>
+          <td>Депиляция</td><td>21.06.2025</td><td>+7 999 444-55-66</td>
+          <td>
+            <span class="row-pills default-p">
+              <span class="pill pill-p">Ожидает</span>
+              <span class="pill pill-a">Принято</span>
+              <span class="pill pill-r">Отказано</span>
+            </span>
+          </td>
+          <td>
+            <div class="act-btns">
+              <label for="s2a" class="act-label act-a">✓ Принять</label>
+              <label for="s2w" class="act-label act-w">⏳ Ожидание</label>
+              <label for="s2r" class="act-label act-r">✕ Отказ</label>
+            </div>
+          </td>
+        </tr>
+
+        <!-- ROW 3 — default: approved -->
+        <tr class="row3">
+          <td><strong>Наталья С.</strong></td>
+          <td>Педикюр</td><td>19.06.2025</td><td>+7 999 777-88-99</td>
+          <td>
+            <span class="row-pills default-a">
+              <span class="pill pill-p">Ожидает</span>
+              <span class="pill pill-a">Принято</span>
+              <span class="pill pill-r">Отказано</span>
+            </span>
+          </td>
+          <td>
+            <div class="act-btns">
+              <label for="s3p" class="act-label act-w">⏳ Ожидание</label>
+              <label for="s3a" class="act-label act-a">✓ Принять</label>
+              <label for="s3r" class="act-label act-r">✕ Отказ</label>
+            </div>
+          </td>
+        </tr>
+
+        <!-- ROW 4 — default: pending -->
+        <tr class="row4">
+          <td><strong>Дарья К.</strong></td>
+          <td>Укладка</td><td>22.06.2025</td><td>+7 999 000-11-22</td>
+          <td>
+            <span class="row-pills default-p">
+              <span class="pill pill-p">Ожидает</span>
+              <span class="pill pill-a">Принято</span>
+              <span class="pill pill-r">Отказано</span>
+            </span>
+          </td>
+          <td>
+            <div class="act-btns">
+              <label for="s4a" class="act-label act-a">✓ Принять</label>
+              <label for="s4w" class="act-label act-w">⏳ Ожидание</label>
+              <label for="s4r" class="act-label act-r">✕ Отказ</label>
+            </div>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE CONTENT WRAPPER
+     All role-dependent visibility inside here is
+     controlled via:
+       #role-X:checked ~ .page-content .target
+════════════════════════════════════════════════ -->
+<div class="page-content">
+
+  <!-- ── HERO ─────────────────────────────────── -->
+  <section>
+    <div class="hero">
+      <div class="hero-text">
+        
+        <h1 class="hero-h1">
+          Стать лучшей<br>сегодня —
+          <em>остаться<br>лучшей навсегда</em>
+        </h1>
+        <p class="hero-eyebrow">Студия красоты · Волгоград</p>
+        <div class="cta-group">
+          <a href="#booking"  class="btn-cta btn-cta-p">Записаться</a>
+          <a href="#slide-services1" class="btn-cta btn-cta-g">Наши услуги</a>
+        </div>
+        <div class="hero-phone">
+          <span>☎</span><span>+7 (937) 346‑55‑66</span>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="img/маник.jpg" alt="Маникюр">
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ───────────────────────────────── -->
+
+
+
+
+  <section class="slide-services" id="slide-services1">
+    <div class="services-left">
+      <p class="eyebrow">Что мы предлагаем?</p>
+      <h1 class="services-title">Наши услуги</h1>
+ 
+      <div class="service-list">
+        <div class="service-card">
+          <span class="service-star">&#9734;</span>
+          <div>
+            <a href="#edit-1" class="edit-btn">✏️ Редактировать</a>
+            <div class="service-name">Маникюр -</div>
+            <div class="service-price">3 500 ₽ / сеанс</div>
+          </div>
+        </div>
+ 
+        <div class="service-card">
+          <span class="service-star">&#9734;</span>
+          <div>
+            <a href="#edit-2" class="edit-btn">✏️ Редактировать</a>
+            <div class="service-name">Педикюр -</div>
+            <div class="service-price">4 500 ₽ / сеанс</div>
+          </div>
+        </div>
+ 
+        <div class="service-card">
+          <span class="service-star">&#9734;</span>
+          <div>
+            <a href="#edit-3" class="edit-btn">✏️ Редактировать</a>
+            <div class="service-name">Депиляция -</div>
+            <div class="service-price">1 500 ₽ / зона</div>
+          </div>
+        </div>
+ 
+        <div class="service-card">
+          <span class="service-star">&#9734;</span>
+          <div>
+            <a href="#edit-4" class="edit-btn">✏️ Редактировать</a>
+            <div class="service-name">Укладка -</div>
+            <div class="service-price">1 500 ₽ / сеанс</div>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="services-right">
+      <div class="photo photo--red"></div>
+      <div class="photo photo--white"></div>
+      <div class="photo photo--legs"></div>
+      <div class="photo photo--hair"></div>
+    </div>
+  </section>
+ 
+
+
+
+
+
+
+  <!-- Edit modals (:target) -->
+  <div class="edit-overlay" id="edit-1">
+    <div class="edit-box">
+      <h3>✏️ Редактировать услугу</h3>
+      <div class="fg"><span>Название услуги</span><input type="text" value="Маникюр"></div>
+      <div class="fg"><span>Описание</span><input type="text" value="Классический, аппаратный, нарощенные ногти"></div>
+      <div class="fg"><span>Цена (₽)</span><input type="number" value="3500"></div>
+      <a href="#services" class="btn-save">Сохранить</a>
+      <a href="#services" class="btn-cancel">Отмена</a>
+    </div>
+  </div>
+
+  <div class="edit-overlay" id="edit-2">
+    <div class="edit-box">
+      <h3>✏️ Редактировать услугу</h3>
+      <div class="fg"><span>Название услуги</span><input type="text" value="Педикюр"></div>
+      <div class="fg"><span>Описание</span><input type="text" value="SPA-педикюр, аппаратный, покрытие гель-лак"></div>
+      <div class="fg"><span>Цена (₽)</span><input type="number" value="4500"></div>
+      <a href="#services" class="btn-save">Сохранить</a>
+      <a href="#services" class="btn-cancel">Отмена</a>
+    </div>
+  </div>
+
+  <div class="edit-overlay" id="edit-3">
+    <div class="edit-box">
+      <h3>✏️ Редактировать услугу</h3>
+      <div class="fg"><span>Название услуги</span><input type="text" value="Депиляция"></div>
+      <div class="fg"><span>Описание</span><input type="text" value="Шугаринг, горячий воск, любые зоны тела"></div>
+      <div class="fg"><span>Цена (₽)</span><input type="number" value="1500"></div>
+      <a href="#services" class="btn-save">Сохранить</a>
+      <a href="#services" class="btn-cancel">Отмена</a>
+    </div>
+  </div>
+
+  <div class="edit-overlay" id="edit-4">
+    <div class="edit-box">
+      <h3>✏️ Редактировать услугу</h3>
+      <div class="fg"><span>Название услуги</span><input type="text" value="Укладка"></div>
+      <div class="fg"><span>Описание</span><input type="text" value="Сушка феном, локоны, выравнивание, объём"></div>
+      <div class="fg"><span>Цена (₽)</span><input type="number" value="1500"></div>
+      <a href="#services" class="btn-save">Сохранить</a>
+      <a href="#services" class="btn-cancel">Отмена</a>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ── REVIEWS ────────────────────────────────── -->
+   <section class="slide-reviews" id="reviews">
+    <h2 class="reviews-title">Отзывы</h2>
+    <div class="reviews-rule" ></div>
+ 
+    <div class="review-cards">
+      <div class="review-card review-card--accent">
+        <svg class="avatar" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg>
+        <div class="review-name">Довольный Клиент</div>
+        <div class="review-service">Услуга: Маникюр</div>
+        <div class="stars">
+          <span class="star-full">★</span><span class="star-full">★</span><span class="star-full">★</span><span class="star-full">★</span><span class="star-full">★</span>
+        </div>
+        <p class="review-text">Фантастическая работа.<br>Мастер была вежливой</p>
+      </div>
+ 
+      <div class="review-card">
+        <svg class="avatar" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg>
+        <div class="review-name">Довольный Клиент</div>
+        <div class="review-service">Услуга: Маникюр</div>
+        <div class="stars">
+          <span class="star-full">★</span><span class="star-full">★</span><span class="star-full">★</span><span class="star-full">★</span><span class="star-empty">★</span>
+        </div>
+        <p class="review-text">Фантастическая работа.<br>Мастер была вежливой</p>
+      </div>
+ 
+      <div class="review-card">
+        <svg class="avatar" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg>
+        <div class="review-name">Довольный Клиент</div>
+        <div class="review-service">Услуга: Маникюр</div>
+        <div class="stars">
+          <span class="star-full">★</span><span class="star-full">★</span><span class="star-full">★</span><span class="star-full">★</span><span class="star-full">★</span>
+        </div>
+        <p class="review-text">Фантастическая работа.<br>Мастер была вежливой</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BOOKING ─────────────────────────────────── -->
+  <section class="booking-section" id="booking">
+    <div class="booking-inner">
+
+      <div class="bk-info">
+        <p class="sec-label">Записаться</p>
+        <h3>Оставить заявку</h3>
+        <div class="info-row">
+          <span class="info-icon">🕐</span>
+          <div><div class="info-lbl">Режим работы</div>
+               <div class="info-val">Пн–Пт: 08:00–21:00<br>Сб–Вс: 10:00–20:00</div></div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">☎</span>
+          <div><div class="info-lbl">Телефон</div>
+               <div class="info-val">+7 (937) 346‑55‑66</div></div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div><div class="info-lbl">Адрес</div>
+               <div class="info-val">Туркменская ул., 17В,<br>мкр. Тулака, Волгоград</div></div>
+        </div>
+        <div class="map-ph">📍 Туркменская ул., 17В, мкр. Тулака, Волгоград</div>
+      </div>
+
+      <div class="bk-box">
+        <h3 class="bk-title">Запись на услугу</h3>
+        <div class="form-row">
+          <div class="ff"><label>Имя</label><input type="text" placeholder="Анна"></div>
+          <div class="ff"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__"></div>
+        </div>
+        <div class="ff"><label>Email</label><input type="email" placeholder="anna@email.com"></div>
+        <div class="form-row">
+          <div class="ff">
+            <label>Услуга</label>
+            <select>
+              <option>Маникюр — 3 500 ₽</option>
+              <option>Педикюр — 4 500 ₽</option>
+              <option>Депиляция — 1 500 ₽</option>
+              <option>Укладка — 1 500 ₽</option>
+            </select>
+          </div>
+          <div class="ff"><label>Дата</label><input type="date"></div>
+        </div>
+        <div class="ff"><label>Комментарий</label><textarea rows="3" placeholder="Пожелания или вопросы…"></textarea></div>
+        <p class="legal">Нажимая «Подать заявку», вы соглашаетесь с
+          <a href="#">политикой конфиденциальности</a> и
+          <a href="#">условиями обработки персональных данных</a>.</p>
+        <button class="btn-primary">Подать заявку</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── REVIEW FORM (clients only) ─────────────── -->
+  <section class="rev-form-section" id="rev-form">
+    <div class="rev-form-inner">
+      <p class="sec-label">Ваше мнение важно</p>
+      <h2 class="sec-h2">Оставить отзыв</h2>
+
+      <div class="ff"><label>Ваше имя</label><input type="text" placeholder="Анна"></div>
+      <div class="ff">
+        <label>О мастере / услуге</label>
+        <select>
+          <option>Маникюр</option><option>Педикюр</option>
+          <option>Депиляция</option><option>Укладка</option>
+        </select>
+      </div>
+
+      <div class="ff">
+        <label>Оценка</label>
+        <!-- row-reverse + :checked ~ label trick for CSS stars -->
+        <div class="star-row">
+          <label for="st1" class="star-lbl">★</label>
+          <label for="st2" class="star-lbl">★</label>
+          <label for="st3" class="star-lbl">★</label>
+          <label for="st4" class="star-lbl">★</label>
+          <label for="st5" class="star-lbl">★</label>
+        </div>
+      </div>
+
+      <div class="ff"><label>Ваш отзыв</label><textarea rows="4" placeholder="Расскажите о вашем опыте…"></textarea></div>
+      <button class="btn-primary">Отправить отзыв</button>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────── -->
+  <footer id="contact">
+    <div class="foot-logo">Nail Studio ✦</div>
+    <p>© 2025 Nail Studio · Волгоград · Туркменская ул., 17В</p>
+    <p class="foot-links">
+      <a href="#" class="foot-link">Политика конфиденциальности</a>
+      &nbsp;·&nbsp;
+      <a href="#" class="foot-link">Условия обработки</a>
+    </p>
+  </footer>
+
+</div><!-- /.page-content -->
+
+</body>
+</html>
